@@ -1,0 +1,15 @@
+{
+  "name": "jira-testcase-bot",
+  "version": "1.0.0",
+  "description": "Pulls a Jira ticket, asks Claude to summarize scope and generate test cases, exports an .xlsx",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0"
+  }
+}

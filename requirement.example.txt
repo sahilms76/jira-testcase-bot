@@ -1,0 +1,55 @@
+# Paste your Jira ticket details below, then save a copy of this file as
+# "requirement.txt" in the project root (requirement.txt is gitignored, so
+# whatever you paste in never gets committed).
+#
+# Only "Summary" and "Description" are required — leave the others blank if
+# you don't know them. Lines starting with "#" are ignored.
+
+Key: PROJ-123
+Summary: Support Multiple SIM Attachment (up to 5) per Account
+Type: Story
+Priority: Medium
+Status: To Do
+Labels: label-one, label-two
+Components: Component A, Component B
+
+Description:
+Title: Allow users to attach up to 5 SIMs to a single account
+As a portal user
+I want to attach up to 5 SIM numbers to my account
+So that I can manage multiple SIMs from a single dashboard instead of being limited to one
+Comments:Currently, the portal restricts an account to a single attached SIM. This story extends that limit to allow up to 5 SIMs per account, using the existing attach-SIM workflow (SIM number entry → OTP verification), with all attached SIMs reflected in the dashboard's dropdown list.
+Workflow (unchanged, repeated per SIM)
+
+User logs in and navigates to the Dashboard
+User clicks Attach SIM → navigates to SIM number entry screen
+User enters SIM number → receives OTP
+User verifies OTP
+SIM appears in the Attached SIMs dropdown on the Dashboard
+
+
+Business Rules
+
+Maximum of 5 SIMs per account. The limit should be stored as a configurable value (not hardcoded), so it can be changed later without a code release.
+A SIM number can be attached to only one account at a time. If a SIM is already attached elsewhere, it must be detached from that account before it can be attached to a new one — attaching directly to a second account is blocked.
+A SIM already attached to the current account cannot be attached again (duplicate prevention).
+Users can detach/remove a SIM from their account. Detaching frees a slot, allowing another SIM to be attached (up to the cap of 5). This detach flow is included in scope, as it's a necessary complement to a 5-SIM cap.
+The Attached SIMs dropdown lists all currently attached SIMs, most recently attached first.
+Selecting a different SIM from the dropdown switches the active SIM context on the dashboard (dashboard data/details reflect the selected SIM).
+Standard OTP rules apply unchanged (retry limits, expiry, lockout after repeated failures).
+
+
+Acceptance Criteria
+
+Given an account with fewer than 5 SIMs attached, when the user completes the attach-SIM flow with a valid SIM number and OTP, then the new SIM is added and appears in the Attached SIMs dropdown.
+Given an account already has 5 SIMs attached, when the user clicks Attach SIM, then the system prevents adding a 6th SIM and shows a clear message (e.g., "Maximum of 5 SIMs allowed per account").
+Given a SIM number is already attached to the current account, when the user tries to attach it again, then the system blocks it with a "SIM already attached to your account" message.
+Given a SIM number is already attached to a different account, when the user tries to attach it, then the system blocks it with a message indicating the SIM must be detached from the other account first.
+Given the user enters an invalid or expired OTP, when they submit, then the SIM is not attached and the user can retry per existing OTP retry/lockout rules.
+Given multiple SIMs are attached, when the user opens the Attached SIMs dropdown, then all attached SIMs are listed, most recently attached first.
+Given multiple SIMs are attached, when the user selects a different SIM from the dropdown, then the dashboard updates to show that SIM's data/context.
+Given a user detaches a SIM, when the detach completes, then the SIM is removed from the dropdown and the account's available slot count increases by one, allowing another SIM to be attached.
+Given an account is at the 5-SIM cap, when the user detaches one SIM and then attaches a new one, then the new SIM attaches successfully (slot correctly freed).
+
+- Jane Doe: Any relevant discussion from the ticket's comment thread.
+- John Smith: Another comment, one per line.
